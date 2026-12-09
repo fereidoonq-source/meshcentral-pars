@@ -1,17 +1,40 @@
-# مش سنترال پارس | MeshCentral Pars
+# مش سنترال پارس
 
-MeshCentral Persian Edition based on MeshCentral 1.3.2. This repository contains the Persian and English UI overrides, installer sources, and the signed offline updater.
+نسخهٔ فارسی و انگلیسی MeshCentral بر پایهٔ نسخهٔ 1.3.2.
 
-- Ubuntu Server 24.04 amd64: use the versioned installer archive from GitHub Releases.
-- Empty VM: join the two ISO parts from the same release and check their SHA-256 values before booting.
-- See [راهنمای نصب](deploy/iso/README-release.fa.md) for both installation paths.
+## نصب روی Ubuntu موجود
 
-This is an experimental release. Test new installations on a disposable VM before production deployment.
+این بسته برای **Ubuntu Server 24.04 amd64** است. از کنسول یا SSH تعاملی با حساب دارای `sudo` استفاده کنید. یک IPv4 ثابت و آزاد برای کانتینر در همان شبکهٔ Ubuntu کنار بگذارید. دسترسی به مخازن Ubuntu برای نصب پیش‌نیازها لازم است.
 
-## Upstream
+۱. از [صفحهٔ نسخهٔ آزمایشی](https://github.com/fereidoonq-source/meshcentral-pars/releases/tag/v0.1.0-test.1)، فایل `meshcentral-persian-ubuntu-24.04-amd64.tar.gz` و فایل هم‌نام با پسوند `.sha256` را دانلود کنید. مخزن خصوصی است و دانلود به دسترسی GitHub نیاز دارد.
 
-The web templates are derived from [MeshCentral 1.3.2](https://github.com/Ylianst/MeshCentral/tree/1.3.2). See [the upstream Apache 2.0 license](LICENSE.upstream). The bundled Vazirmatn font includes its license in `web/public/fonts/vazirmatn/OFL.txt`.
+۲. هر دو فایل را در یک پوشه روی Ubuntu قرار دهید و این دستور را اجرا کنید:
 
-## Test release
+```bash
+sha256sum -c meshcentral-persian-ubuntu-24.04-amd64.tar.gz.sha256 &&
+tar -xzf meshcentral-persian-ubuntu-24.04-amd64.tar.gz &&
+sudo bash meshcentral-installer/install.sh
+```
 
-Release assets are attached separately from the source. Access to this private repository is required to download them.
+۳. در ویزارد متنی، کارت شبکه، IP کانتینر و نام کاربری و گذرواژهٔ مدیر MeshCentral را وارد کنید. پس از تأیید، نصب‌کننده Docker، Compose و پیش‌نیازهای لازم را بررسی و در صورت نیاز نصب می‌کند. در پایان، آدرس HTTPS پنل را نمایش می‌دهد.
+
+### دانلود و نصب با یک دستور
+
+اگر GitHub CLI روی Ubuntu نصب و با حساب مجاز وارد شده است، می‌توانید دانلود، بررسی فایل و اجرای ویزارد را به‌صورت یک‌جا انجام دهید:
+
+```bash
+work=$(mktemp -d) &&
+gh release download v0.1.0-test.1 --repo fereidoonq-source/meshcentral-pars --pattern 'meshcentral-persian-ubuntu-24.04-amd64.tar.gz*' --dir "$work" &&
+(cd "$work" &&
+ sha256sum -c meshcentral-persian-ubuntu-24.04-amd64.tar.gz.sha256 &&
+ tar -xzf meshcentral-persian-ubuntu-24.04-amd64.tar.gz &&
+ sudo bash meshcentral-installer/install.sh)
+```
+
+## نصب با ISO
+
+[راهنمای ترکیب دو بخش ISO و نصب روی ماشین مجازی خالی](deploy/iso/README-release.fa.md#ایزو-برای-vm-خالی)
+
+## مجوز
+
+قالب‌ها بر پایهٔ [MeshCentral 1.3.2](https://github.com/Ylianst/MeshCentral/tree/1.3.2) هستند. [مجوز Apache 2.0 پروژهٔ اصلی](LICENSE.upstream) و [مجوز فونت وزیرمتن](web/public/fonts/vazirmatn/OFL.txt) در مخزن موجودند.
