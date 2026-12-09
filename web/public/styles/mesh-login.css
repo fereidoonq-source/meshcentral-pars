@@ -1,0 +1,147 @@
+@import url("mesh-vazirmatn.css");
+/* Shared skin for the native MeshCentral authentication layouts. */
+body.login {
+    --login-ink: #172940;
+    --login-card: #fff;
+    --login-field: #f4f7fb;
+    --login-line: #d8e2ee;
+    --login-accent: #245bd3;
+    background: #edf2f8;
+    color: var(--login-ink);
+    font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+body.login.night, .night body.login {
+    --login-ink: #edf3fa;
+    --login-card: #172338;
+    --login-field: #101b2c;
+    --login-line: #35465e;
+    background: #101827;
+}
+
+body.login #column_l {
+    box-sizing: border-box;
+    background: transparent;
+}
+
+body.login #masthead {
+    background: #101d32;
+}
+
+body.login #backgroundImage {
+    visibility: hidden;
+}
+
+body.login #centralTable {
+    width: min(100%, 30rem);
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+body.login #welcomeimage {
+    display: none;
+}
+
+body.login #logincell {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(12px, 4vw, 32px);
+}
+
+body.login #logincell form {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+body.login #logincell > div[id$="panel"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(14px, 4vw, 28px);
+    border: 1px solid var(--login-line);
+    border-radius: 18px;
+    background: var(--login-card);
+    color: var(--login-ink);
+    box-shadow: 0 14px 36px #101d321a !important;
+}
+
+body.login #logincell :is(input[type="text"], input[type="email"], input[type="password"], select) {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--login-line) !important;
+    border-radius: 8px !important;
+    background: var(--login-field) !important;
+    color: var(--login-ink);
+}
+
+body.login #logincell :is(input[type="submit"], #loginButton) {
+    min-height: 40px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 8px !important;
+    background: var(--login-accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+body.login #logincell :is(input, select, a, button):focus-visible {
+    outline: 2px solid #5b8af1;
+    outline-offset: 2px;
+}
+
+html[lang="fa"] body.login :is(#logincell, #column_l > h1, #welcomeText) {
+    direction: rtl;
+    text-align: start;
+}
+
+html[lang="fa"] body.login :is(input[type="email"], input[type="password"]) {
+    direction: ltr;
+}
+
+@media (max-width: 480px) {
+    body.login #centralTable {
+        width: 100%;
+    }
+
+    body.login #logincell table {
+        max-width: 100%;
+    }
+
+    body.login #logincell td {
+        min-width: 0;
+    }
+
+    body.login #logincell :is(input[type="text"], input[type="password"], input[type="email"], select) {
+        width: 100% !important;
+    }
+}
+
+body.login:has(#loginPicture) {
+    background: radial-gradient(ellipse at 75% 15%, #243d65, #101d32 62%);
+}
+
+body.login #loginPicture + div {
+    padding-bottom: 18px !important;
+    color: #f3f7ff !important;
+    font: 700 clamp(1.2rem, 4vw, 1.85rem)/1.45 Tahoma, "Segoe UI", sans-serif !important;
+    text-align: center;
+    text-shadow: none !important;
+    overflow-wrap: anywhere;
+}
+
+body.login #loginPicture + div sup {
+    display: block;
+    font-size: .75rem !important;
+    color: #c8d6ea;
+}
+
+html[lang="fa"] body.login input[type="password"] {
+    text-align: right;
+}
+
+html[lang="fa"] body.login input[type="password"]::placeholder {
+    direction: rtl;
+    text-align: right;
+}

@@ -1,0 +1,65 @@
+@import url("mesh-vazirmatn.css");
+
+body.mesh-agent-invite #container {
+    background: #eef2f8;
+    color: #142138;
+}
+
+.mesh-agent-invite :is(#masthead, #footer) {
+    background: #111d30;
+    color: #fff;
+}
+
+.mesh-agent-invite #topbar {
+    background: #e4eaf3;
+    color: #142138;
+}
+
+.mesh-agent-invite #column_l {
+    background: #eef2f8;
+    padding: clamp(1rem, 3vw, 2rem);
+    box-sizing: border-box;
+    text-align: start;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.mesh-agent-invite .tab {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding: .5rem;
+    border: 1px solid #d6dfeb;
+    border-radius: 12px 12px 0 0;
+    background: #e4eaf3;
+}
+
+.mesh-agent-invite .tab button {
+    float: none;
+    border-radius: 7px;
+    padding: .5rem .75rem;
+    color: #142138;
+}
+
+.mesh-agent-invite .tab button:is(.active, :hover) {
+    background: #214d82;
+    color: #fff;
+}
+
+.mesh-agent-invite .tabcontent {
+    padding: clamp(.85rem, 2vw, 1.5rem);
+    border: 1px solid #d6dfeb;
+    border-radius: 0 0 12px 12px;
+}
+
+.mesh-agent-invite .tabcontent img {
+    max-width: 100%;
+    height: auto;
+}
+
+.mesh-agent-invite :is(pre, textarea) {
+    direction: ltr;
+    text-align: left;
+    max-width: 100%;
+    overflow-x: auto;
+}

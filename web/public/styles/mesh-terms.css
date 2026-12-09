@@ -1,0 +1,19 @@
+@import url("mesh-vazirmatn.css");
+
+#column_l {
+    box-sizing: border-box;
+    padding-inline: clamp(14px, 3vw, 36px);
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+html[lang="fa"] #column_l {
+    direction: rtl;
+}
+
+html[lang="fa"] #column_l a[href^="http"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+}

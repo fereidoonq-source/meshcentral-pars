@@ -1,0 +1,16 @@
+version: 1
+interactive-sections:
+  - locale
+  - keyboard
+  - network
+  - storage
+  - identity
+  - ssh
+ssh:
+  install-server: true
+  allow-pw: false
+updates: all
+late-commands:
+  - install -d /target/opt/meshcentral-installer
+  - cp -a /cdrom/meshcentral/. /target/opt/meshcentral-installer/
+  - install -m 755 /cdrom/meshcentral/first-login.sh /target/etc/profile.d/meshcentral-installer.sh

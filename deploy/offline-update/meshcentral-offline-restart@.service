@@ -1,0 +1,11 @@
+[Unit]
+Description=Restart and check MeshCentral after an offline update
+
+[Service]
+Type=exec
+ExecStart=/usr/local/lib/meshcentral-offline/host-restart-handler.sh /usr/local/lib/meshcentral-offline/production-health.sh
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=85
+NoNewPrivileges=yes

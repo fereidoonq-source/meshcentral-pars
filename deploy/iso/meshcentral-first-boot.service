@@ -1,0 +1,16 @@
+[Unit]
+Description=Provision MeshCentral after Ubuntu installation
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+ConditionPathExists=/opt/meshcentral-installer/unattended.json
+ConditionPathExists=!/opt/meshcentral/.installation-complete
+
+[Service]
+Type=oneshot
+ExecStart=/opt/meshcentral-installer/setup.sh /opt/meshcentral-installer/unattended.json
+ExecStartPost=/usr/bin/rm -f /opt/meshcentral-installer/unattended.json
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

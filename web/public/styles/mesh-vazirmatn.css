@@ -1,0 +1,17 @@
+@font-face {
+    font-family: Vazirmatn;
+    src: url("../fonts/vazirmatn/vazirmatn-33.003.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+html[lang="fa"] body,
+html[lang="fa"] body.login,
+html[lang="fa"] body.login #loginPicture + div {
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif !important;
+}
+
+html[lang="fa"] body :is(button, input, select, textarea):not(.xterm-helper-textarea) {
+    font-family: inherit;
+}

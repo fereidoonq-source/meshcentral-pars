@@ -1,0 +1,74 @@
+@font-face {
+    font-family: Vazirmatn;
+    src: url("./vazirmatn.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color: #162640;
+    background: #f0f4f9;
+    font: 16px Vazirmatn, Tahoma, sans-serif;
+}
+
+body { margin: 0; }
+.masthead {
+    min-height: 64px;
+    padding-inline: clamp(16px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #101d32;
+    color: #fff;
+}
+.masthead strong { font: 700 1.4rem "Segoe UI", sans-serif; }
+.masthead a { color: #e2edff; font-size: .9rem; }
+main { max-width: 62rem; margin: 0 auto; padding: clamp(16px, 4vw, 44px); }
+.page-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #dce5ef;
+    border-radius: 12px;
+    background: #fff;
+    padding: clamp(16px, 3vw, 28px);
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
+h2 { font-size: 1.12rem; }
+.page-card p { margin-block-start: 7px; color: #41536b; }
+dialog {
+    box-sizing: border-box;
+    width: min(34rem, calc(100vw - 24px));
+    border: 1px solid #dce5ef;
+    border-radius: 14px;
+    padding: 0;
+    color: #162640;
+    box-shadow: 0 16px 48px #101d3240;
+}
+dialog::backdrop { background: #101d3288; }
+.dialog-header, .dialog-body, .dialog-actions { padding: 15px 20px; }
+.dialog-header { background: #101d32; color: #fff; }
+label { display: block; font-weight: 650; margin-block: 4px 5px; }
+input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-block-end: 12px;
+    padding: 8px;
+    border: 1px solid #c9d6e5;
+    border-radius: 8px;
+    background: #f4f7fb;
+    font: inherit;
+}
+.hint { color: #4a5d75; font-size: .86rem; }
+#status:not(:empty) { margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: #e9f1ff; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid #dce5ef; }
+button { padding: .55rem .95rem; border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
+.primary { background: #245bd3; color: white; }
+.success { background: #147643; color: white; }
+.secondary { background: #edf2f8; color: #162640; }
+button:disabled { opacity: .48; cursor: default; }
+:focus-visible { outline: 2px solid #4d7de1; outline-offset: 3px; }

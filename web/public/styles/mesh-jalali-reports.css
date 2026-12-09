@@ -1,0 +1,12 @@
+.mc-jalali-panel[hidden]{display:none!important}
+.mc-jalali-panel{box-sizing:border-box;clear:both;width:100%;max-width:290px;margin:6px 0 8px auto;padding:8px;border:1px solid #888;border-radius:7px;background:Canvas;color:CanvasText;color-scheme:light dark;text-align:right;font:13px Tahoma,Arial,sans-serif;white-space:normal;position:relative;z-index:1}
+.mc-jalali-row{display:flex;align-items:center;gap:4px;justify-content:space-between;margin:5px 0}
+.mc-jalali-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.mc-jalali-panel button,.mc-jalali-panel select,.mc-jalali-panel input{box-sizing:border-box;min-width:0;max-width:100%;width:auto;float:none!important;font:inherit;color:inherit;background:transparent;border:1px solid #888;border-radius:4px;padding:4px;line-height:1.4;text-align:center}
+.mc-jalali-panel button{cursor:pointer;min-height:26px}
+.mc-jalali-panel select option{background:Canvas;color:CanvasText}
+.mc-jalali-panel .mc-jalali-year{width:68px}
+.mc-jalali-panel button:disabled{opacity:.35;cursor:not-allowed}
+.mc-jalali-panel .mc-jalali-selected{background:#12695f;color:white;border-color:#12695f}
+.mc-jalali-week{font-weight:bold;padding:4px 0}
+.mc-jalali-error{color:#c44;font-weight:bold;min-height:1em}

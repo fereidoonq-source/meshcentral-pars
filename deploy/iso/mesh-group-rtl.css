@@ -1,0 +1,26 @@
+html[lang="fa"] #MeshSubMenu {
+    direction: rtl;
+    margin-inline: 0 auto;
+}
+
+html[lang="fa"] :is(#p20main, #p21) {
+    direction: rtl;
+    text-align: start;
+}
+
+html[lang="fa"] #p20main .row {
+    margin-inline: 0;
+}
+
+html[lang="fa"] #p20main picture img {
+    width: clamp(72px, 17vw, 200px);
+    height: auto;
+}
+
+html[lang="fa"] #p20main :is(#p20info, #p20info2, #p20info3) {
+    overflow-wrap: anywhere;
+}
+
+html[lang="fa"] #p20BackButton .fa-square-caret-left {
+    transform: scaleX(-1);
+}

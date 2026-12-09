@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/update.css">
+  <script src="/update-client.js" defer></script>
+  <title>به‌روزرسانی آفلاین MeshCentral</title>
+</head>
+<body>
+  <header class="masthead">
+    <strong dir="ltr">MeshCentral</strong>
+    <a href="https://127.0.0.1:18445/?lang=fa">بازگشت به پنل آزمایشی</a>
+  </header>
+  <main>
+    <section class="page-card" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">به‌روزرسانی آفلاین</h1>
+        <p>بسته امضاشده را بررسی کن و پس از دیدن نسخه مقصد، نصب را تأیید کن.</p>
+      </div>
+      <button id="open" class="primary" type="button">به‌روزرسانی از فایل</button>
+    </section>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <header class="dialog-header">
+        <h2 id="dialog-title">بررسی بسته به‌روزرسانی</h2>
+      </header>
+      <div class="dialog-body">
+        <label for="package">فایل به‌روزرسانی</label>
+        <input id="package" type="file" accept=".meshupdate">
+        <label for="token">توکن مدیر آزمایش</label>
+        <input id="token" type="password" dir="ltr" autocomplete="off" aria-describedby="token-help">
+        <p id="token-help" class="hint">مقدار فایل توکن آزمایشی را وارد کن. این مقدار با رمز ورود MeshCentral فرق دارد.</p>
+        <p id="status" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button id="verify" class="primary" type="button">بررسی فایل</button>
+        <button id="apply" class="success" type="button" disabled>تأیید و نصب</button>
+        <button id="close" class="secondary" type="button">بستن</button>
+      </footer>
+    </dialog>
+  </main>
+</body>
+</html>

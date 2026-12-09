@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.iso
+*.part01
+*.part02
+*.tar.gz
+*.meshupdate
+*.dpapi
+*.key
+.env
+build/

@@ -1,0 +1,6 @@
+version: 1
+refresh-installer:
+  update: false
+interactive-sections: [identity, storage, network]
+early-commands:
+  - bash /cdrom/meshcentral/terminal-boot.sh

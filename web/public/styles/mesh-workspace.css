@@ -1,0 +1,829 @@
+@import url("mesh-vazirmatn.css");
+/* MeshCentral modern device workspace */
+body {
+    --workspace-navy: #101d32;
+    --workspace-blue: #245bd3;
+    --workspace-surface: #fff;
+    --workspace-background: #f0f4f9;
+    --workspace-border: #dce5ef;
+    --workspace-ink: #162640;
+    font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+body.night, .night body {
+    --workspace-surface: #172338;
+    --workspace-background: #101827;
+    --workspace-border: #2b3c53;
+    --workspace-ink: #edf3fa;
+}
+
+#masthead, #page_leftbar {
+    background: var(--workspace-navy);
+}
+
+#page_leftbar {
+    width: 100%;
+    padding: 8px;
+}
+
+#page_leftbar .nav {
+    gap: 5px;
+}
+
+#page_leftbar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: .86rem;
+    white-space: nowrap;
+}
+
+#page_leftbar .nav-link :is(i, svg) {
+    flex: 0 0 18px;
+    margin: 0 !important;
+}
+
+#page_leftbar .nav-link:hover,
+#page_leftbar .nav-link:focus-visible {
+    background: #23395a;
+}
+
+#page_leftbar .lbbuttonsel {
+    background: #18407c;
+}
+
+#column_l {
+    background-color: var(--workspace-background);
+}
+
+#p1title, #devListToolbarSpan {
+    border: 1px solid var(--workspace-border);
+    background-color: var(--workspace-surface);
+    color: var(--workspace-ink);
+    border-radius: 12px;
+}
+
+#p1title {
+    margin-bottom: 10px;
+    padding: 12px 15px;
+}
+
+#devListToolbarSpan {
+    margin-bottom: 12px;
+    padding: 7px 10px !important;
+}
+
+html[lang="fa"] :is(#p1title, #page_leftbar nav, #p10title, #p14title) {
+    direction: rtl;
+}
+
+html[lang="fa"] :is(#termarea3xdiv, #p13currentpath) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+@media (min-width: 1000px) {
+    .fullscreen:not(.menu_stack):not(.fulldesk):not(.arg_hide) #container {
+        grid-template-columns: 184px minmax(0, 1fr);
+    }
+
+    html[lang="fa"] .fullscreen:not(.menu_stack):not(.fulldesk):not(.arg_hide) #container {
+        grid-template-columns: minmax(0, 1fr) 184px;
+        grid-template-areas: "header header" "nav sidebar" "content sidebar" "footer sidebar";
+    }
+
+    html[lang="fa"] .masthead-container {
+        flex-direction: row-reverse;
+    }
+}
+
+@media (max-width: 999px) {
+    .workspace-nav-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    #page_leftbar .nav-link {
+        justify-content: center;
+    }
+
+    #p1title {
+        flex-wrap: wrap;
+        padding: 9px 10px;
+    }
+
+    #devListToolbarSpan {
+        overflow-x: auto;
+    }
+}
+
+#page_leftbar .nav-link.lbbuttonsel {
+    color: #fff !important;
+    background: #24518a;
+}
+
+#masthead .title {
+    font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+    color: #f3f7ff;
+    text-shadow: none;
+}
+
+@media (min-width: 1000px) {
+    html[lang="fa"] #masthead .masthead-left {
+        justify-content: flex-end;
+    }
+}
+
+#page_leftbar .nav-link.text-white {
+    color: #fff !important;
+}
+
+/* Device details and the existing remote-session work areas. */
+#p10title, #p11title, #p12title, #p13title {
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+#p10title :is(#p10deviceName, svg),
+#p11title :is(#p11deviceName, svg),
+#p12title :is(#p12deviceName, svg),
+#p13title :is(#p13deviceName, svg) {
+    unicode-bidi: isolate;
+}
+
+:is(#p10deviceName, #p11deviceName, #p12deviceName, #p13deviceName) {
+    direction: ltr;
+}
+
+#p10info > table {
+    border-spacing: 12px 0;
+    border-collapse: separate;
+}
+
+#p10info .workspace-device-details,
+#p10info .workspace-device-status,
+#notesPanel,
+#deskarea0,
+#p12 > table,
+#p13filetable {
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background-color: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+#p10info :is(.workspace-device-details, .workspace-device-status, #notesPanel) {
+    padding: 12px;
+}
+
+#p10info .workspace-device-status {
+    width: 185px;
+}
+
+#MainComputerImage {
+    max-width: 100%;
+    height: auto;
+}
+
+#deskarea0,
+#p12 > table,
+#p13toolbar {
+    margin-top: 8px;
+}
+
+#p13filetable {
+    margin-block: 4px;
+}
+
+:is(#p11, #p12, #p13) .areaHead,
+:is(#p11, #p12, #p13) .areaFoot {
+    gap: 5px;
+    padding: 6px 8px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+:is(#p11, #p12, #p13) .areaHead .btn,
+:is(#p11, #p12, #p13) .areaFoot .btn {
+    border-radius: 7px;
+}
+
+:is(#p11, #p12, #p13) .areaHead :is(button, input, select):focus-visible {
+    outline: 2px solid #5b8af1;
+    outline-offset: 2px;
+}
+
+#deskarea3x, #termarea3xdiv {
+    direction: ltr;
+    unicode-bidi: isolate;
+    background-color: #111d2e;
+}
+
+html[lang="fa"] :is(#p11title, #p12title, #p13title) {
+    direction: rtl;
+}
+
+@media (max-width: 720px) {
+    #p10info .workspace-device-status {
+        width: 115px;
+        padding: 8px;
+    }
+
+    #p10info > table {
+        border-spacing: 5px 0;
+    }
+
+    #notesPanelArea {
+        max-width: 36vw;
+    }
+
+    :is(#p11title, #p12title, #p13title) {
+        flex-wrap: wrap;
+    }
+}
+
+.workspace-device-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+    gap: 10px;
+    margin-block: 0 12px;
+}
+
+.workspace-summary-card {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 3px 10px;
+    align-items: center;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+.workspace-summary-card .workspace-summary-icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    background: #e8efff;
+    color: #245bd3;
+}
+
+.workspace-summary-card[data-status="online"] .workspace-summary-icon {
+    background: #e4f6ea;
+    color: #167a3c;
+}
+
+.workspace-summary-card[data-status="offline"] .workspace-summary-icon {
+    background: #fbe9e9;
+    color: #ac3030;
+}
+
+.workspace-summary-number {
+    font-size: 1.3rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.workspace-summary-label {
+    font-size: .8rem;
+}
+
+html[lang="fa"] .workspace-device-summary {
+    direction: rtl;
+}
+
+.workspace-events {
+    margin-block: 0 12px;
+    padding: 12px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+.workspace-events-heading, .workspace-events li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+}
+
+.workspace-events-heading h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.workspace-events ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.workspace-events li {
+    flex-wrap: wrap;
+    padding-block: 6px;
+    border-top: 1px solid var(--workspace-border);
+    overflow-wrap: anywhere;
+}
+
+.workspace-events time, .workspace-events p {
+    color: inherit;
+    opacity: .8;
+    font-size: .8rem;
+}
+
+.workspace-events p {
+    margin: 8px 0 0;
+}
+
+html[lang="fa"] .workspace-events {
+    direction: rtl;
+}
+
+.workspace-dashboard-columns {
+    display: grid;
+    gap: 12px;
+    margin-block-end: 12px;
+}
+
+.workspace-dashboard-columns .workspace-events {
+    margin: 0;
+}
+
+.workspace-connection-body {
+    position: relative;
+    height: 190px;
+    margin-block-start: 10px;
+}
+
+.workspace-connection-caption {
+    font-size: .8rem;
+    color: inherit;
+    opacity: .8;
+}
+
+@media (min-width: 1000px) {
+    .workspace-dashboard-columns:has(#workspaceConnections:not([hidden])) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    html[lang="fa"] .workspace-dashboard-columns:has(#workspaceConnections:not([hidden])) {
+        direction: rtl;
+    }
+}
+
+.workspace-connection-body canvas {
+    direction: ltr;
+}
+
+/* Account, users, events, reports, and server administration. */
+#column_l :is(
+    #p2title, #p3title, #p4title, #p5title, #p6title, #p9title,
+    #p14title, #p15title, #p16title, #p17title, #p18title, #p19title,
+    #p20title, #p21title, #p30title, #p31title,
+    #p40title, #p41title, #p42title, #p50title, #p51title, #p52title, #p60title
+) {
+    gap: 8px;
+    min-height: 48px;
+    margin-block-end: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+html[lang="fa"] #column_l :is(
+    #p2title, #p3title, #p4title, #p5title, #p6title, #p9title,
+    #p14title, #p15title, #p16title, #p17title, #p18title, #p19title,
+    #p20title, #p21title, #p30title, #p31title,
+    #p40title, #p41title, #p42title, #p50title, #p51title, #p52title, #p60title
+) {
+    direction: rtl;
+}
+
+#column_l :is(#p2info, #p6info) {
+    padding: 10px 12px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-surface);
+}
+
+#column_l :is(#p3, #p4, #p5, #p6, #p9, #p20, #p40, #p60) :is(.pTable, .areaHead, #p5toolbar, #p9toolbar) {
+    border: 1px solid var(--workspace-border);
+    border-radius: 10px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+#column_l :is(#p3events, #p3users, #p60report) > table,
+#column_l :is(#p3events, #p3users, #p60report) > div > table {
+    --bs-table-bg: var(--workspace-surface);
+    --bs-table-color: var(--workspace-ink);
+    --bs-table-border-color: var(--workspace-border);
+    border: 1px solid var(--workspace-border);
+}
+
+#column_l :is(#p3events, #p3users, #p60report, #p5files) {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#column_l :is(#p2, #p3, #p4, #p5, #p6, #p20, #p40, #p60) :is(.btn, select) {
+    border-radius: 7px;
+}
+
+#column_l :is(#p3, #p4, #p5, #p40, #p60) :is(input, select, button, a):focus-visible {
+    outline: 2px solid #5b8af1;
+    outline-offset: 2px;
+}
+
+.modal-content {
+    border-color: var(--workspace-border);
+    border-radius: 14px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--workspace-border);
+}
+
+html[lang="fa"] .modal-title {
+    text-align: right;
+}
+
+#footer {
+    background-color: var(--workspace-navy);
+}
+
+@media (max-width: 720px) {
+    #column_l :is(#p3, #p4, #p5, #p40, #p60) :is(.areaHead, .pTable .d-flex, .toright2) {
+        flex-wrap: wrap;
+        gap: 4px 6px;
+    }
+
+    #column_l :is(#p2info, #p6info) {
+        padding: 7px;
+    }
+}
+
+@media (max-width: 720px) {
+    body.is-mobile:not(.fulldesk),
+    body.is-mobile:not(.fulldesk) #container {
+        min-width: 0 !important;
+    }
+
+    body.is-mobile:not(.fulldesk) #container {
+        width: 100%;
+    }
+
+
+
+    body.is-mobile:not(.fulldesk) #topbar {
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    body.is-mobile:not(.fulldesk) #column_l {
+        min-width: 0;
+        padding-inline: 8px;
+    }
+
+    body.is-mobile #page_leftbar {
+        padding: 5px;
+    }
+
+    body.is-mobile #page_leftbar .nav-link {
+        padding-inline: 5px;
+    }
+}
+
+
+html[lang="fa"] body:not(.login) #container {
+    direction: ltr;
+}
+
+html[lang="fa"] body:not(.login) :is(#p2info, #p3events, #p3users, #p6info, #p60report) {
+    direction: rtl;
+}
+
+html[lang="fa"] body:not(.login) :is(#deskarea0, #termarea3xdiv, #p13currentpath) {
+    direction: ltr;
+}
+
+#workspaceDashboardTitle {
+    gap: 8px;
+    margin-block-end: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--workspace-border);
+    border-radius: 12px;
+    background: var(--workspace-surface);
+    color: var(--workspace-ink);
+}
+
+html[lang="fa"] #workspaceDashboardTitle {
+    direction: rtl;
+}
+
+#page_leftbar .nav-link:is(.lbbuttonsel, .lbbuttonsel2),
+#page_leftbar .nav-link:is(.lbbuttonsel, .lbbuttonsel2):hover {
+    background-color: #24518a;
+    color: #fff !important;
+    opacity: 1;
+    border-radius: 9px;
+}
+
+#p6info > #MainMeshImage {
+    float: inline-end;
+    margin: 4px 8px 12px;
+    width: min(28%, 180px);
+    height: auto;
+    object-fit: contain;
+}
+
+body.workspace-desktop-view:not(.is-mobile):not(.fulldesk) #p11 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+body.workspace-desktop-view:not(.is-mobile):not(.fulldesk) #deskarea0 {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.workspace-desktop-view:not(.is-mobile):not(.fulldesk) #deskarea3x {
+    flex: 1 1 0;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0;
+}
+
+body.workspace-desktop-view:not(.is-mobile):not(.fulldesk) :is(#deskarea1, #deskarea4, #p11title) {
+    flex-shrink: 0;
+}
+
+html[lang="fa"] #userDropdownMenu {
+    left: 0;
+    right: auto;
+    direction: rtl;
+    max-width: calc(100vw - 24px);
+    font-family: inherit;
+}
+
+html[lang="fa"] #userDropdownMenu .userDropdownMenuItem span {
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+html[lang="fa"] #userDropdownMenu .userDropdownSubmenu {
+    left: 100%;
+    right: auto;
+    margin-right: 0;
+    margin-left: 4px;
+}
+
+#p17info {
+    box-sizing: border-box;
+    padding-inline: 12px !important;
+}
+
+#p17info2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#p17info2 > .workspace-details-section {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#p17info2 .workspace-details-icon {
+    width: clamp(36px, 5vw, 56px);
+    vertical-align: top;
+}
+
+#p17info2 .workspace-details-icon img {
+    display: block;
+    width: 100%;
+    max-width: 48px;
+    height: auto;
+}
+
+#p17info2 .workspace-details-content {
+    min-width: 0;
+    padding-inline-start: clamp(6px, 1vw, 12px);
+}
+
+#p17info2 .row {
+    --bs-gutter-x: 0;
+    column-gap: 0;
+}
+
+#p17info2 .workspace-details-content .row > div {
+    min-width: 0;
+}
+
+@media (max-width: 769px) {
+    html[lang="fa"] #userDropdownMenu .userDropdownSubmenu {
+        position: static;
+        margin-left: 0;
+        min-width: 0;
+    }
+
+    #p17info {
+        padding-inline: 8px !important;
+    }
+}
+
+@media (max-width: 999px) {
+    html[lang="fa"] body.fullscreen:not(.is-mobile):not(.menu_stack):not(.fulldesk):not(.arg_hide) #container {
+        grid-template-columns: minmax(0, 1fr) 70px;
+        grid-template-areas: "header header" "nav sidebar" "content sidebar" "footer sidebar";
+    }
+}
+
+/* Keep tool headers and collapsible report in flow above the scrolling rows. */
+#DeskTools :is(#DeskToolsProcessTab, #DeskToolsServiceTab) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+#DeskTools :is(#DeskToolsProcesses, #DeskToolsServices) {
+    position: static;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#DeskTools #activityProcessReport {
+    flex: 0 0 auto;
+    max-height: 45%;
+    overflow: auto;
+}
+
+/* Mirror the Persian controls and card order without mirroring the remote image. */
+html[lang="fa"] :is(#devListToolbarSpan, #xdevices, #p11title, #deskarea1, #deskarea4) {
+    direction: rtl;
+}
+
+html[lang="fa"] :is(#devListToolbarSpan, #p11title, #deskarea1, #deskarea4) .ms-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+html[lang="fa"] :is(#devListToolbarSpan, #p11title, #deskarea1, #deskarea4) .me-1 {
+    margin-right: 0 !important;
+    margin-left: .25rem !important;
+}
+
+html[lang="fa"] #xdevices [id="devs"],
+html[lang="fa"] :is(#DeskParent, #Desk, #deskkeys, #p11deviceName) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[lang="fa"] #p11deviceName {
+    display: inline-block;
+    margin-inline-end: .35rem;
+}
+
+html[lang="fa"] #p11BackButton .fa-square-caret-left {
+    transform: scaleX(-1);
+}
+
+html[lang="fa"] #p11title .fa-display {
+    margin-left: .5rem !important;
+    margin-right: 0 !important;
+}
+
+html[lang="fa"] #MainSubMenu {
+    direction: rtl;
+    margin-right: 0;
+    margin-left: auto;
+}
+
+/* Persian submenus and personal file manager */
+html[lang="fa"] :is(#EventsSubMenu, #UsersSubMenu, #ServerSubMenu) {
+    direction: rtl;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+}
+
+html[lang="fa"] #p5 {
+    direction: rtl;
+    text-align: start;
+    min-width: 0;
+}
+
+html[lang="fa"] #p5 :is(#p5filehead, #p5filesubhead, #p5filehead > div) {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: .25rem;
+}
+
+html[lang="fa"] #p5filesubhead > .ms-auto {
+    margin-left: 0 !important;
+    margin-inline-start: auto !important;
+}
+
+html[lang="fa"] #p5 :is(#p5currentpath, #p5files) {
+    overflow-wrap: anywhere;
+}
+/* Persian files toolbar and file rows */
+html[lang="fa"] #p5toolbar,
+html[lang="fa"] #p5toolbar > tbody,
+html[lang="fa"] #p5toolbar > tbody > tr {
+    display: block;
+    width: 100%;
+}
+
+html[lang="fa"] #p5toolbar :is(#p5filehead, #p5filesubhead) {
+    box-sizing: border-box;
+    height: auto !important;
+    padding: .5rem;
+    margin: 0;
+}
+
+html[lang="fa"] #p5filesubhead > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+html[lang="fa"] #p5sortdropdown {
+    max-width: 100%;
+    margin: 0 !important;
+}
+
+html[lang="fa"] #p5files .filelist {
+    display: flow-root;
+    text-align: start;
+}
+
+html[lang="fa"] #p5files .filelist > input.fcb,
+html[lang="fa"] #p5files .filelist [class^="fileIcon"] {
+    float: right !important;
+    margin-inline-end: .35rem;
+}
+
+html[lang="fa"] #p5files .filelist > :is(span[style*="float:right"], .fsize) {
+    float: left !important;
+    margin-inline-start: .5rem;
+}
+
+html[lang="fa"] #p5files .filelist a {
+    unicode-bidi: isolate;
+}
+html[lang="fa"] #MeshSubMenu {
+    direction: rtl;
+    margin-inline: 0 auto;
+}
+
+html[lang="fa"] :is(#p20main, #p21) {
+    direction: rtl;
+    text-align: start;
+}
+
+html[lang="fa"] #p20main .row {
+    margin-inline: 0;
+}
+
+html[lang="fa"] #p20main picture img {
+    width: clamp(72px, 17vw, 200px);
+    height: auto;
+}
+
+html[lang="fa"] #p20main :is(#p20info, #p20info2, #p20info3) {
+    overflow-wrap: anywhere;
+}
+
+html[lang="fa"] #p20BackButton .fa-square-caret-left {
+    transform: scaleX(-1);
+}

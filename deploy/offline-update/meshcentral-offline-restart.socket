@@ -1,0 +1,15 @@
+[Unit]
+Description=MeshCentral offline updater private restart socket
+
+[Socket]
+ListenStream=/run/meshcentral-offline-restart/control.sock
+SocketUser=root
+SocketGroup=meshcentral-updater
+SocketMode=0660
+DirectoryMode=0755
+Accept=yes
+MaxConnections=2
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

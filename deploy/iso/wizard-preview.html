@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نصب MeshCentral</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url("../../build/iso-web/public/fonts/vazirmatn/vazirmatn-33.003.woff2")}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(16px,4vw,48px);background:#101f3c;color:#17233a;font:16px/1.6 Vazirmatn,Tahoma,sans-serif}
+h1{text-align:center;color:#fff;margin:0 0 24px}
+main{max-width:1080px;margin:auto;background:#fff;border-radius:20px;display:grid;grid-template-columns:235px minmax(0,1fr);overflow:hidden}
+ol{margin:0;padding:24px 36px;background:#edf2fa}
+li{padding:10px 6px}
+li[aria-current=step]{color:#1548c2;font-weight:800}
+form{padding:clamp(18px,4vw,42px)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:1.55rem;font-weight:800;margin-bottom:16px}
+label{display:block;margin-bottom:14px}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;border:1px solid #aeb9ca;border-radius:8px;padding:8px 12px;font:inherit;background:#fff;color:inherit}
+p{margin:0 0 14px}
+button{font:inherit;border:1px solid #aeb9ca;border-radius:8px;padding:8px 18px;background:white;color:inherit;cursor:pointer}
+button[type=submit]{background:#194ed2;color:white;border-color:#194ed2}
+footer{display:flex;gap:10px;margin-top:22px;border-top:1px solid #dfe5ef;padding-top:16px}
+:focus-visible{outline:3px solid #4774ee;outline-offset:3px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+dd{margin:0;text-align:start}
+@media(max-width:680px){main{grid-template-columns:1fr}ol{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-inline:30px}}
+</style>
+<h1 dir="ltr">MeshCentral Persian Edition</h1>
+<main>
+  <ol aria-label="مراحل نصب">
+    <li aria-current="step">تنظیمات MeshCentral</li>
+    <li>نصب Ubuntu</li>
+    <li>بازبینی و نصب</li>
+  </ol>
+  <form>
+    <fieldset>
+      <legend>تنظیمات MeshCentral</legend>
+      <label>آدرس ثابت کانتینر<input name="meshIp" dir="ltr" inputmode="decimal" placeholder="192.168.10.45" required></label>
+      <label>نام کاربری مدیر MeshCentral<input name="meshUser" dir="ltr" required pattern="[A-Za-z][A-Za-z0-9._\-]{2,31}"></label>
+      <label>گذرواژهٔ مدیر MeshCentral<input name="meshPassword" dir="ltr" type="password" minlength="12" maxlength="256" required></label>
+      <label>تکرار گذرواژه<input name="meshRepeat" dir="ltr" type="password" required></label>
+      <p>شبکه و حساب Ubuntu در مرحلهٔ بعد تنظیم می‌شوند.</p>
+    </fieldset>
+    <fieldset hidden disabled>
+      <legend>نصب Ubuntu</legend>
+      <label id="interfaceRow" hidden>کارت شبکه<select name="interface" disabled></select></label>
+      <label>شبکهٔ میزبان<select name="mode"><option value="dhcp">DHCP</option><option value="static">آدرس ثابت</option></select></label>
+      <fieldset id="static" hidden disabled>
+        <label>آدرس و Prefix میزبان<input name="hostCidr" dir="ltr" placeholder="192.168.10.43/24" required></label>
+        <label>دروازهٔ پیش‌فرض<input name="gateway" dir="ltr" required></label>
+        <label>سرور DNS<input name="dns" dir="ltr" required></label>
+      </fieldset>
+      <label>نام میزبان<input name="hostname" dir="ltr" required></label>
+      <label>نام کاربری Ubuntu<input name="ubuntuUser" dir="ltr" required pattern="[a-z_][a-z0-9_\-]{0,31}"></label>
+      <label>گذرواژهٔ Ubuntu<input name="ubuntuPassword" dir="ltr" type="password" minlength="12" required></label>
+      <label>دیسک نصب<select name="disk" required><option value="">انتخاب دیسک</option><option value="demo">دیسک مجازی نمونه — ۴۰ گیگابایت</option></select></label>
+    </fieldset>
+    <fieldset hidden disabled>
+      <legend>بازبینی و نصب</legend>
+      <dl id="review"></dl>
+      <label><input type="checkbox" required> انتخاب دیسک و پاک‌شدن داده‌های روی آن را تأیید می‌کنم.</label>
+      <p aria-live="polite" id="status"></p>
+    </fieldset>
+    <footer><button type="submit">ادامه به نصب Ubuntu</button><button type="button" id="back" hidden>بازگشت</button></footer>
+  </form>
+</main>
+<script>
+const form = document.querySelector('form');
+const fields = [...form.querySelectorAll(':scope > fieldset')];
+const tabs = [...document.querySelectorAll('li')];
+const back = document.querySelector('#back');
+const next = form.querySelector('[type=submit]');
+const inputs = form.elements;
+let step = 0;
+const live = location.hostname === '127.0.0.1' && location.pathname === '/wizard';
+let hardware;
+let requestToken;
+
+async function loadHardware() {
+    const response = await fetch('/hardware');
+    if (!response.ok) throw new Error('خواندن تجهیزات ماشین مجازی انجام نشد.');
+    ({ hardware, requestToken } = await response.json());
+    const interfaces = hardware.interfaces.map(name => new Option(name, name));
+    const disks = hardware.disks.map(disk => new Option(
+        disk.path + ' — ' + (disk.size / 1000000000).toFixed(1) + ' GB', disk.path
+    ));
+    inputs.interface.replaceChildren(new Option('انتخاب کارت شبکه', ''), ...interfaces);
+    if (interfaces.length === 1) inputs.interface.value = interfaces[0].value;
+    inputs.interface.disabled = false;
+    inputs.interface.required = true;
+    document.querySelector('#interfaceRow').hidden = false;
+    inputs.disk.replaceChildren(new Option('انتخاب دیسک', ''), ...disks);
+    if (!disks.length || !interfaces.length) throw new Error('دیسک یا کارت شبکهٔ قابل انتخاب پیدا نشد.');
+}
+
+if (live) {
+    next.disabled = true;
+    loadHardware().then(() => { next.disabled = false; }).catch(error => {
+        const note = fields[0].querySelector('p');
+        note.textContent = error.message;
+        note.setAttribute('role', 'alert');
+    });
+}
+
+function show(index) {
+    step = index;
+    fields.forEach((field, i) => {
+        field.hidden = field.disabled = i !== index;
+        if (i === index) tabs[i].setAttribute('aria-current', 'step');
+        else tabs[i].removeAttribute('aria-current');
+    });
+    back.hidden = index === 0;
+    if (index === 2) {
+        document.querySelector('#status').textContent = live
+            ? 'با تأیید، Ubuntu روی دیسک انتخاب‌شده نصب می‌شود.'
+            : 'این صفحه نمونهٔ تعاملی است.';
+    }
+    next.textContent = ['ادامه به نصب Ubuntu', 'بازبینی', live ? 'آماده‌سازی نصب' : 'نمایش نتیجهٔ نمونه'][index];
+    fields[index].querySelector('input, select')?.focus();
+}
+
+function validIp(value) {
+    return /^(?:\d{1,3}\.){3}\d{1,3}$/.test(value) && value.split('.').every(part => Number(part) <= 255);
+}
+
+function validate(input, valid, message) {
+    input.setCustomValidity(valid ? '' : message);
+    input.addEventListener('input', () => input.setCustomValidity(''), { once: true });
+    return input.reportValidity();
+}
+
+inputs.mode.addEventListener('change', () => {
+    const section = document.querySelector('#static');
+    section.hidden = section.disabled = inputs.mode.value !== 'static';
+});
+inputs.meshPassword.addEventListener('input', () => inputs.meshRepeat.setCustomValidity(''));
+inputs.meshIp.addEventListener('input', () => inputs.hostCidr.setCustomValidity(''));
+back.addEventListener('click', () => show(step - 1));
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (step === 0) {
+        if (!validate(inputs.meshIp, validIp(inputs.meshIp.value), 'آدرس IPv4 معتبر وارد کنید.')) return;
+        if (!validate(inputs.meshRepeat, inputs.meshRepeat.value === inputs.meshPassword.value, 'گذرواژه‌ها یکسان نیستند.')) return;
+    }
+    if (step === 1) {
+        if (inputs.mode.value === 'static') {
+            const [host, prefix, extra] = inputs.hostCidr.value.split('/');
+            if (!validate(inputs.hostCidr, validIp(host) && host !== inputs.meshIp.value && /^([1-9]|[12][0-9]|3[0-2])$/.test(prefix) && extra === undefined, 'IP میزبان باید معتبر و با IP کانتینر متفاوت باشد. Prefix را هم وارد کنید.')) return;
+            for (const input of [inputs.gateway, inputs.dns]) {
+                if (!validate(input, validIp(input.value), 'آدرس IPv4 معتبر وارد کنید.')) return;
+            }
+        }
+        const review = document.querySelector('#review');
+        review.replaceChildren();
+        for (const [label, value] of [
+            ['پنل MeshCentral', 'https://' + inputs.meshIp.value],
+            ['شبکهٔ Ubuntu', inputs.mode.value === 'dhcp' ? 'DHCP' : inputs.hostCidr.value],
+            ['نام میزبان', inputs.hostname.value],
+            ['دیسک', inputs.disk.selectedOptions[0].textContent]
+        ]) {
+            const term = document.createElement('dt');
+            const detail = document.createElement('dd');
+            term.textContent = label;
+            detail.textContent = value;
+            detail.dir = 'auto';
+            review.append(term, detail);
+        }
+    }
+    if (step < 2) {
+        show(step + 1);
+        return;
+    }
+    const status = document.querySelector('#status');
+    if (!live) {
+        status.textContent = 'اطلاعات نمونه تکمیل شد. هیچ نصبی اجرا نشده است.';
+        return;
+    }
+    const disk = hardware.disks.find(item => item.path === inputs.disk.value);
+    const names = ['interface', 'mode', 'hostCidr', 'gateway', 'dns', 'hostname',
+                   'ubuntuUser', 'ubuntuPassword', 'meshIp', 'meshUser', 'meshPassword'];
+    const answers = Object.fromEntries(names.map(name => [name, inputs[name].value]));
+    Object.assign(answers, {diskPath: disk.path, diskSerial: disk.serial, confirmErase: true});
+    next.disabled = back.disabled = true;
+    try {
+        const response = await fetch('/prepare', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-Wizard-Token': requestToken},
+            body: JSON.stringify(answers)
+        });
+        if (!response.ok) throw new Error('تنظیمات پذیرفته نشد. شبکه و دیسک را بررسی کنید.');
+        for (const name of ['meshPassword', 'meshRepeat', 'ubuntuPassword']) inputs[name].value = '';
+        status.textContent = 'تنظیمات تأیید شد. در انتظار آغاز نصب Ubuntu…';
+        const timer = setInterval(async () => {
+            try {
+                const { phase } = await fetch('/progress').then(response => response.json());
+                if (phase === 'installing') status.textContent = 'نصب Ubuntu و بسته‌های موردنیاز در حال اجراست…';
+                if (phase === 'rebooting') {
+                    status.textContent = 'نصب Ubuntu پایان یافت. پس از راه‌اندازی مجدد، MeshCentral خودکار راه‌اندازی می‌شود.';
+                    clearInterval(timer);
+                }
+                if (phase === 'failed') {
+                    status.textContent = 'نصب متوقف شد. برای دیدن گزارش نصب، Alt+F1 را بزنید.';
+                    clearInterval(timer);
+                }
+            } catch {
+                status.textContent = 'در انتظار پاسخ نصب‌کننده…';
+            }
+        }, 2000);
+    } catch (error) {
+        status.textContent = error.message;
+        next.disabled = back.disabled = false;
+    }
+});
+</script>
+</html>
