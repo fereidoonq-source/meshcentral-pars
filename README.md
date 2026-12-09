@@ -2,38 +2,35 @@
 
 نسخهٔ فارسی و انگلیسی MeshCentral بر پایهٔ نسخهٔ 1.3.2.
 
-## نصب روی Ubuntu موجود
+## نصب روی Ubuntu موجود با یک دستور
 
-این بسته برای **Ubuntu Server 24.04 amd64** است. از کنسول یا SSH تعاملی با حساب دارای `sudo` استفاده کنید. یک IPv4 ثابت و آزاد برای کانتینر در همان شبکهٔ Ubuntu کنار بگذارید. دسترسی به مخازن Ubuntu برای نصب پیش‌نیازها لازم است.
-
-۱. از [صفحهٔ نسخهٔ آزمایشی](https://github.com/fereidoonq-source/meshcentral-pars/releases/tag/v0.1.0-test.1)، فایل `meshcentral-persian-ubuntu-24.04-amd64.tar.gz` و فایل هم‌نام با پسوند `.sha256` را دانلود کنید. مخزن خصوصی است و دانلود به دسترسی GitHub نیاز دارد.
-
-۲. هر دو فایل را در یک پوشه روی Ubuntu قرار دهید و این دستور را اجرا کنید:
+برای **Ubuntu Server 24.04 amd64**، از کنسول یا SSH تعاملی با حساب دارای `sudo` استفاده کنید. دستور زیر بستهٔ نسخهٔ مشخص را از GitHub دانلود می‌کند، SHA-256 آن را تطبیق می‌دهد و ویزارد متنی را باز می‌کند. برای دانلود نیازی به حساب GitHub یا GitHub CLI نیست.
 
 ```bash
-sha256sum -c meshcentral-persian-ubuntu-24.04-amd64.tar.gz.sha256 &&
-tar -xzf meshcentral-persian-ubuntu-24.04-amd64.tar.gz &&
-sudo bash meshcentral-installer/install.sh
+bash -c 'set -e; w=$(mktemp -d); trap "rm -rf -- \"$w\"" EXIT; cd "$w"; f=meshcentral-persian-ubuntu-24.04-amd64.tar.gz; curl -fL --proto "=https" --proto-redir "=https" -o "$f" "https://github.com/fereidoonq-source/meshcentral-pars/releases/download/v0.1.0-test.1/$f"; printf "%s  %s\n" 681d31472492feeae669ed69e2ed5453777c52e6ce874b6292aaf6425da53887 "$f" | sha256sum -c; tar -xzf "$f"; sudo bash meshcentral-installer/install.sh'
 ```
 
-۳. در ویزارد متنی، کارت شبکه، IP کانتینر و نام کاربری و گذرواژهٔ مدیر MeshCentral را وارد کنید. پس از تأیید، نصب‌کننده Docker، Compose و پیش‌نیازهای لازم را بررسی و در صورت نیاز نصب می‌کند. در پایان، آدرس HTTPS پنل را نمایش می‌دهد.
+اگر `curl` نصب نیست، ابتدا `sudo apt-get update && sudo apt-get install -y curl` را اجرا کنید. در ویزارد، کارت شبکه، **یک IP ثابت و آزاد برای کانتینر در شبکهٔ میزبان** و اطلاعات حساب مدیر MeshCentral را وارد کنید. پس از تأیید، ویزارد Docker، Compose و پیش‌نیازهای لازم را در صورت نبودن نصب می‌کند و آدرس HTTPS پنل را نمایش می‌دهد. نصب بسته‌های لازم به دسترسی به مخازن Ubuntu نیاز دارد.
 
-### دانلود و نصب با یک دستور
+## دانلود ISO برای ماشین مجازی خالی
 
-اگر GitHub CLI روی Ubuntu نصب و با حساب مجاز وارد شده است، می‌توانید دانلود، بررسی فایل و اجرای ویزارد را به‌صورت یک‌جا انجام دهید:
+از [صفحهٔ نسخهٔ آزمایشی](https://github.com/fereidoonq-source/meshcentral-pars/releases/tag/v0.1.0-test.1) هر دو بخش `.part01` و `.part02` و فایل `ISO-SHA256SUMS` را دانلود کنید. GitHub فایل ISO را در دو بخش ارائه می‌کند. برای ساخت فایل واحد روی Linux اجرا کنید:
 
 ```bash
-work=$(mktemp -d) &&
-gh release download v0.1.0-test.1 --repo fereidoonq-source/meshcentral-pars --pattern 'meshcentral-persian-ubuntu-24.04-amd64.tar.gz*' --dir "$work" &&
-(cd "$work" &&
- sha256sum -c meshcentral-persian-ubuntu-24.04-amd64.tar.gz.sha256 &&
- tar -xzf meshcentral-persian-ubuntu-24.04-amd64.tar.gz &&
- sudo bash meshcentral-installer/install.sh)
+cat meshcentral-persian-terminal-v2-test.iso.part01 meshcentral-persian-terminal-v2-test.iso.part02 > meshcentral-persian-terminal-v2-test.iso
+sha256sum -c ISO-SHA256SUMS
 ```
 
-## نصب با ISO
+در Windows، در Command Prompt و در پوشهٔ دانلودها:
 
-[راهنمای ترکیب دو بخش ISO و نصب روی ماشین مجازی خالی](deploy/iso/README-release.fa.md#ایزو-برای-vm-خالی)
+```cmd
+copy /b meshcentral-persian-terminal-v2-test.iso.part01+meshcentral-persian-terminal-v2-test.iso.part02 meshcentral-persian-terminal-v2-test.iso
+certutil -hashfile meshcentral-persian-terminal-v2-test.iso SHA256
+```
+
+در Windows مقدار SHA-256 را با خط آخر `ISO-SHA256SUMS` مقایسه کنید. ISO را به VM آزمایشی با دیسک خالی وصل کنید و از منوی بوت **Install MeshCentral Persian Edition (Terminal)** را انتخاب کنید.
+
+این نسخه آزمایشی است. نصب بستهٔ Ubuntu روی VM تمیز هنوز در همهٔ مراحل تأیید نشده است.
 
 ## مجوز
 
